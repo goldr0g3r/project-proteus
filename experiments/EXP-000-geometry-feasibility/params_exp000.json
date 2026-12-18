@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "purpose": "EXP-000 geometry/sensing feasibility only. NOT the production parameter source (config/params/ does not exist yet). Every value here is a placeholder to be replaced by measured/manufacturer data before any reported dissertation result.",
+    "version": "exp000-v0.1",
+    "date": "2026-12-17",
+    "frames": "BODY x forward, y starboard, z down. Positive yaw (about +z) turns the nose to starboard. NED for position."
+  },
+  "thruster": {
+    "f_max_fwd":   {"value": 40.0, "unit": "N", "provenance": "assumed", "source": "order of magnitude for small hobby/observation-class ROV thrusters; not a datasheet value", "range": [20.0, 60.0]},
+    "f_max_rev":   {"value": 30.0, "unit": "N", "provenance": "assumed", "source": "reverse thrust assumed weaker than forward (propeller asymmetry); magnitude of lower bound", "range": [15.0, 50.0]},
+    "tau_lag":     {"value": 0.10, "unit": "s", "provenance": "assumed", "source": "first-order force lag placeholder", "range": [0.05, 0.30]}
+  },
+  "geometry": {
+    "G12_half_width":   {"value": 0.20, "unit": "m", "provenance": "assumed", "source": "lateral offset of each parallel thruster (y = -l port, +l starboard), x = 0", "range": [0.10, 0.30]},
+    "G3_x_offset":      {"value": 0.20, "unit": "m", "provenance": "assumed", "source": "longitudinal offset of vectored thrusters (front +a, rear -a)", "range": [0.10, 0.30]},
+    "G3_y_offset":      {"value": 0.15, "unit": "m", "provenance": "assumed", "source": "lateral offset of vectored thrusters (port -b, starboard +b)", "range": [0.08, 0.25]},
+    "G3_angle":         {"value": 45.0, "unit": "deg", "provenance": "assumed", "source": "vectored mounting angle from body x axis (common X-layout)", "range": [30.0, 60.0]},
+    "L_ref":            {"value": 0.20, "unit": "m", "provenance": "assumed", "source": "reference length used ONLY to scale moment rows to newtons for rank/condition numbers", "range": [0.20, 0.20]}
+  },
+  "rigid_body": {
+    "J_eff":  {"value": 0.35, "unit": "kg*m^2", "provenance": "assumed", "source": "yaw inertia including added inertia; small ROV order of magnitude", "range": [0.15, 0.80]},
+    "D1":     {"value": 0.50, "unit": "N*m*s/rad", "provenance": "assumed", "source": "linear yaw damping", "range": [0.1, 2.0]},
+    "D2":     {"value": 3.00, "unit": "N*m*s^2/rad^2", "provenance": "assumed", "source": "quadratic yaw damping, chosen so healthy G1 saturated yaw rate is ~2 rad/s", "range": [1.0, 6.0]},
+    "m_u":    {"value": 15.0, "unit": "kg", "provenance": "assumed", "source": "surge mass including added mass", "range": [8.0, 30.0]},
+    "Xu":     {"value": 4.0,  "unit": "N*s/m", "provenance": "assumed", "source": "linear surge damping", "range": [1.0, 15.0]},
+    "Xuu":    {"value": 25.0, "unit": "N*s^2/m^2", "provenance": "assumed", "source": "quadratic surge damping", "range": [10.0, 60.0]},
+    "m_v":    {"value": 20.0, "unit": "kg", "provenance": "assumed", "source": "sway mass including added mass", "range": [10.0, 40.0]},
+    "Yv":     {"value": 6.0,  "unit": "N*s/m", "provenance": "assumed", "source": "linear sway damping", "range": [1.0, 20.0]},
+    "Yvv":    {"value": 40.0, "unit": "N*s^2/m^2", "provenance": "assumed", "source": "quadratic sway damping", "range": [15.0, 90.0]}
+  },
+  "controller": {
+    "omega_n":  {"value": 4.0, "unit": "rad/s", "provenance": "assumed", "source": "design closed-loop natural frequency for heading loop; below thruster-lag pole 1/tau_lag = 10 rad/s. 2 rad/s run as sensitivity case", "range": [2.0, 5.0]},
+    "zeta":     {"value": 0.8, "unit": "-", "provenance": "assumed", "source": "design damping ratio", "range": [0.6, 1.0]},
+    "Kp":       {"value": 5.60, "unit": "N*m/rad", "provenance": "calculated", "source": "J_eff*omega_n^2", "range": [1.4, 8.75]},
+    "Kd":       {"value": 1.74, "unit": "N*m*s/rad", "provenance": "calculated", "source": "2*zeta*omega_n*J_eff - D1", "range": [0.62, 2.3]},
+    "Ki":       {"value": 4.48, "unit": "N*m/(rad*s)", "provenance": "calculated", "source": "Kp*omega_i with omega_i = 0.2*omega_n = 0.8 rad/s (integral corner well below omega_n)", "range": [0.56, 7.0]},
+    "f_ctrl":   {"value": 100.0, "unit": "Hz", "provenance": "assumed", "source": "control tick; must be an integer multiple of the 20 Hz diagnostic rate", "range": [40.0, 200.0]},
+    "ref_omega":{"value": 1.0, "unit": "rad/s", "provenance": "assumed", "source": "2nd-order reference prefilter bandwidth (critically damped)", "range": [0.5, 2.0]},
+    "w_constraint": {"value": 1000.0, "unit": "-", "provenance": "assumed", "source": "allocator priority weight on constrained axes (surge/sway) relative to yaw (moment row scaled by L_ref)", "range": [100.0, 10000.0]}
+  },
+  "simulation": {
+    "dt":       {"value": 0.005, "unit": "s", "provenance": "assumed", "source": "fixed-step RK4 integration step; halved in a test", "range": [0.001, 0.01]},
+    "t_end":    {"value": 60.0, "unit": "s", "provenance": "assumed", "source": "scenario length", "range": [60.0, 60.0]}
+  },
+  "sensors": {
+    "gyro_bias_step":   {"value": 0.01,  "unit": "rad/s", "provenance": "assumed", "source": "uncalibrated MEMS turn-on / thermal bias order of magnitude (0.57 deg/s); injected", "range": [0.001, 0.03]},
+    "gyro_noise_sd":    {"value": 0.002, "unit": "rad/s", "provenance": "assumed", "source": "white noise per sample at 100 Hz", "range": [0.0005, 0.01]},
+    "f_gyro":           {"value": 100.0, "unit": "Hz", "provenance": "assumed", "source": "IMU sample rate", "range": [50.0, 1000.0]},
+    "f_cam":            {"value": 10.0,  "unit": "Hz", "provenance": "assumed", "source": "camera processing rate", "range": [5.0, 30.0]},
+    "cam_delay":        {"value": 0.10,  "unit": "s", "provenance": "assumed", "source": "exposure-to-availability latency", "range": [0.03, 0.30]},
+    "cam_rate_noise_sd":{"value": 0.02,  "unit": "rad/s", "provenance": "assumed", "source": "camera-only yaw-rate estimate noise", "range": [0.005, 0.05]},
+    "cam_head_noise_sd":{"value": 0.01,  "unit": "rad", "provenance": "assumed", "source": "target-referenced heading noise (~0.6 deg)", "range": [0.002, 0.03]},
+    "cam_hfov":         {"value": 80.0,  "unit": "deg", "provenance": "assumed", "source": "horizontal field of view", "range": [60.0, 110.0]},
+    "target_margin":    {"value": 10.0,  "unit": "deg", "provenance": "assumed", "source": "target must lie this far inside the FOV edge to be accepted", "range": [5.0, 20.0]}
+  },
+  "loss_levels": {"value": [0.0, 0.1, 0.3, 0.4, 0.5, 0.7, 1.0], "unit": "-", "provenance": "assumed", "source": "user-requested effectiveness losses; a = 1 - loss", "range": [0.0, 1.0]},
+  "load_fractions": {"value": [0.0, 0.25, 0.5, 0.75], "unit": "-", "provenance": "assumed", "source": "constant external yaw moment as fraction of each geometry's healthy constrained yaw authority", "range": [0.0, 0.9]}
+}

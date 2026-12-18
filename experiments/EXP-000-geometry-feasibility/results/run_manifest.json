@@ -1,0 +1,21 @@
+{
+  "experiment": "EXP-000-geometry-feasibility",
+  "params_file": "params_exp000.json",
+  "params_sha256": "3a6040b903597a1fd1fe32256bdcc17390414169c2dcd3b3c554d72af67d0aa2",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.7"
+  },
+  "timings_s": {
+    "static_analysis": 2.4,
+    "observability": 42.6,
+    "sensing": 136.2,
+    "closed_loop": 356.6,
+    "closed_loop_wn2": 359.4
+  },
+  "total_s": 897.3,
+  "origin": "simulated (reference model, assumed parameters); no measured data"
+}
