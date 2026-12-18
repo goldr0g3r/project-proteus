@@ -4,7 +4,7 @@ Version 0.1 · 17 Dec 2026 · Each assumption has an owner and a way to retire i
 ## Assumptions (A)
 | ID | Assumption | Provenance | Affects conclusion? | How to retire |
 |---|---|---|---|---|
-| A-01 | Two horizontal forward-facing thrusters at ±ℓ give yaw; ℓ, limits, lag are placeholders | assumed | Yes (authority, identifiability) | Real geometry from target vehicle (Nereid?) or declared design vehicle |
+| A-01 | Two horizontal forward-facing thrusters at ±ℓ give yaw; ℓ, limits, lag are placeholders | assumed | Yes (authority, identifiability) | Layout type fixed by D-014 (G2, surge held at zero); ℓ, limits and lag still assumed until a real vehicle is measured |
 | A-02 | Yaw-only dynamics adequate for the heading claim | assumed | Yes (scope of claim) | State omitted couplings; optional 3-DOF check later |
 | A-03 | Effectiveness loss acts multiplicatively on lagged force | assumed | Moderate | Document; sensitivity run applying it to steady thrust |
 | A-04 | External load = prescribed yaw moment time series, not a current/tether model | assumed | Yes (realism of confounder) | Label as equivalent load; include steady, varying, confounding |
@@ -28,3 +28,4 @@ Version 0.1 · 17 Dec 2026 · Each assumption has an owner and a way to retire i
 
 ## Unknowns to resolve (TBD register)
 Actual geometry and actuator limits · heading reference source · parameter values and ranges · sample periods and solver · evidence timeout and persistence values · evaluation thresholds · MATLAB release/toolboxes · board part number · camera and IMU models, rates, clocks · academic calendar and CV-specialization criteria.
+EXP-000 placeholders (all `assumed`, listed with ranges in `experiments/EXP-000-geometry-feasibility/params_exp000.json`): thrust limits 40 N fwd / 30 N rev, lag 0.1 s, yaw inertia and damping, surge/sway mass and damping, PID design bandwidth, diagnosis delay 2 s, allocator priority weight, dither 3 N at 0.5 Hz, camera rate/delay/noise/FOV, gyro bias and noise. Nereid thruster geometry (not documented at nereid-rov `722f11f`).
