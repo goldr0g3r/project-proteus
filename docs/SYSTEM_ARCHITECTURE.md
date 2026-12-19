@@ -47,15 +47,18 @@ Verification: SR-PLT-02 single-thruster test (yaw and surge sign).
 8. Buses: `MeasBus` (online) and `TruthBus` (evaluation only; never wired into 2 or 7)
 9. Logging → export script writes episode CSV + JSON manifest
 
-## 4. Interfaces (v0, to become `docs/interfaces/*.md` with field tables)
-| Interface | From → To | Key fields |
-|---|---|---|
-| MeasurementFrame | Sensors → Controller/A2, B5 | seq, t, ψ_est+valid, r_gyro+valid, r_vis+valid+capture_t+age, ψ_vis+valid+capture_t+age, ψ_ref, operator flags |
-| SeverityEstimate | Severity estimator → A2 | evidence_end_t, gen_t, seq, suspect_ch, a_hat, a_lower, valid, reason |
-| IssuedCommand | A2 → Plant, Predictor, B5 | seq, t, u_port, u_stbd, dither_component (after policy, saturation, rate limit, before hidden loss) |
-| DiagnosticResult | B5 → A2 | evidence_end_t, gen_t, seq, method_ver, class, score, valid, abstain, reason, suspect_ch |
-| ControlResult | A2 → log | seq, mode, reason, permission, τ_req, bounds, commands, saturation, exec timestamps |
-| EvaluationTruth | Plant → Evaluator only | fault id, aᵢ, bias, τ_ext, true ψ/r/u, NED position, onset |
+## 4. Interfaces
+Field-level contracts live in [`docs/interfaces/`](interfaces/README.md) (one file per interface, shared conventions and enums in its README). This table only shows who talks to whom.
+
+| Interface | From → To |
+|---|---|
+| [MeasurementFrame](interfaces/MeasurementFrame.md) | Sensors / estimator → Controller, A2, predictor, B5 |
+| [IssuedCommand](interfaces/IssuedCommand.md) | A2 → Plant, Predictor, B5 |
+| [DiagnosticWindow](interfaces/DiagnosticWindow.md) | Feature front-end → B5 |
+| [DiagnosticResult](interfaces/DiagnosticResult.md) | B5 → A2 |
+| [SeverityEstimate](interfaces/SeverityEstimate.md) | Severity estimator → A2 |
+| [ControlResult](interfaces/ControlResult.md) | A2 → log |
+| [EvaluationTruth](interfaces/EvaluationTruth.md) | Plant → Evaluator only |
 
 Serial bench link (PIL) adds framing, version, length, little-endian, CRC, sequence, timestamps, timeout and resync; specified before PIL.
 
