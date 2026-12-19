@@ -1,0 +1,53 @@
+PASS port_step       SR-PLT-02 port thrust -> +yaw          r_end = 0.7374 rad/s
+PASS port_step       port thrust -> +surge                  u_end = 0.5575 m/s
+PASS port_step       lag: 63.2 % at T                       f(T) = 6.321 N, expected 6.321
+PASS port_step       cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS stbd_step       SR-PLT-02 stbd thrust -> -yaw          r_end = -0.7374 rad/s
+PASS stbd_step       stbd thrust -> +surge                  u_end = 0.5575 m/s
+PASS stbd_step       cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS common_mode     equal thrust -> no yaw                 max|r| = 0.00e+00
+PASS common_mode     steady surge                           u = 0.8180, expected 0.8180
+PASS common_mode     cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS differential    steady yaw rate                        r = 1.0744, expected 1.0744
+PASS differential    no surge                               max|u| = 0.00e+00
+PASS differential    cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS port_loss_50    loss acts after lag (f stays 10 N)     f_port = 10.000
+PASS port_loss_50    effective force 5 N                    fe_port = 5.000
+PASS port_loss_50    steady yaw rate                        r = 0.9201, expected 0.9201
+PASS port_loss_50    steady surge                           u = -0.3742, expected -0.3743
+PASS port_loss_50    cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS external_load   tau_ext sign and size                  r = 0.7374, expected 0.7374
+PASS external_load   cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS saturation      forward limit                          f_port = 40.000
+PASS saturation      reverse limit                          f_stbd = -30.000
+PASS saturation      cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS turn_and_surge  NED kinematics                         n -0.5547 vs -0.5547, e 4.8836 vs 4.8836
+PASS turn_and_surge  cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+test_plant_g2(replay): 25 checks, 0 failed
+FAIL port_step       SR-PLT-02 port thrust -> +yaw          r_end = -0.7374 rad/s
+PASS port_step       port thrust -> +surge                  u_end = 0.5575 m/s
+PASS port_step       lag: 63.2 % at T                       f(T) = 6.321 N, expected 6.321
+FAIL port_step       cross-check vs Python reference        psi 7.8e+00, r 1.5e+00, u 0.0e+00, n 0.0e+00, e 2.8e+00, f_port 0.0e+00, f_stbd 0.0e+00
+FAIL stbd_step       SR-PLT-02 stbd thrust -> -yaw          r_end = 0.7374 rad/s
+PASS stbd_step       stbd thrust -> +surge                  u_end = 0.5575 m/s
+FAIL stbd_step       cross-check vs Python reference        psi 7.8e+00, r 1.5e+00, u 0.0e+00, n 0.0e+00, e 2.8e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS common_mode     equal thrust -> no yaw                 max|r| = 0.00e+00
+PASS common_mode     steady surge                           u = 0.8180, expected 0.8180
+PASS common_mode     cross-check vs Python reference        psi 0.0e+00, r 0.0e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+FAIL differential    steady yaw rate                        r = -1.0744, expected 1.0744
+PASS differential    no surge                               max|u| = 0.00e+00
+FAIL differential    cross-check vs Python reference        psi 1.3e+01, r 2.1e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS port_loss_50    loss acts after lag (f stays 10 N)     f_port = 10.000
+PASS port_loss_50    effective force 5 N                    fe_port = 5.000
+FAIL port_loss_50    steady yaw rate                        r = -0.9201, expected 0.9201
+PASS port_loss_50    steady surge                           u = -0.3742, expected -0.3743
+FAIL port_loss_50    cross-check vs Python reference        psi 1.1e+01, r 1.8e+00, u 0.0e+00, n 0.0e+00, e 1.3e+00, f_port 0.0e+00, f_stbd 0.0e+00
+FAIL external_load   tau_ext sign and size                  r = -0.7374, expected 0.7374
+FAIL external_load   cross-check vs Python reference        psi 8.7e+00, r 1.5e+00, u 0.0e+00, n 0.0e+00, e 0.0e+00, f_port 0.0e+00, f_stbd 0.0e+00
+PASS saturation      forward limit                          f_port = 40.000
+PASS saturation      reverse limit                          f_stbd = -30.000
+FAIL saturation      cross-check vs Python reference        psi 2.4e+01, r 4.2e+00, u 0.0e+00, n 0.0e+00, e 7.2e-01, f_port 0.0e+00, f_stbd 0.0e+00
+PASS turn_and_surge  NED kinematics                         n -0.5547 vs -0.5547, e -4.8836 vs -4.8836
+FAIL turn_and_surge  cross-check vs Python reference        psi 5.8e+00, r 1.5e+00, u 0.0e+00, n 0.0e+00, e 9.8e+00, f_port 0.0e+00, f_stbd 0.0e+00
+test_plant_g2(replay_mutated): 25 checks, 12 failed
+selftest_plant_harness: correct plant passes (25 checks); mirrored plant rejected

@@ -1,0 +1,43 @@
+req_id,test_id,stage,commit,config_hash,inputs,expected,observed,status,evidence_path
+SR-PLT-01,T-PLT-01-SLX,MIL,,,tests/plant/scenarios_g2.json (8 scenarios) via test_plant_g2('slx'),steady yaw/surge match quadratic-damping roots within 0.1 %; loss after lag; saturation; NED kinematics; cross-check vs Python within declared tolerance,,written_not_run,simulation/simulink/tests/test_plant_g2.m
+SR-PLT-01,T-PLT-01-REF,REF,9836713,165bec9fb6f5,"same scenarios, Python reference plant","same analytic expectations (reference implementation only, D-003)","tests/plant/test_python_ref.py steady-state, loss, saturation, lag, kinematics tests passed",pass,results/verification/pytest.xml
+SR-PLT-02,T-PLT-02-SLX,MIL,,,"port_step, stbd_step, common_mode via test_plant_g2('slx')","port -> r>0, stbd -> r<0, both -> u>0",,written_not_run,simulation/simulink/tests/test_plant_g2.m
+SR-PLT-02,T-PLT-02-REF,REF,9836713,165bec9fb6f5,"port_step, stbd_step; sign-mutated plant",signs as above; mutated plant fails,test_sr_plt_02_single_thruster_signs and test_sign_mutation_is_caught passed,pass,results/verification/pytest.xml
+SR-PLT-02,T-PLT-02-PARAM,MIL,9836713,165bec9fb6f5,nominal_g2 half_width,"effectiveness column signs: port +l, stbd -l, surge +1 +1",test_signed_geometry_sr_plt_02_analytic passed,pass,results/verification/pytest.xml
+SR-PLT-03,T-PLT-03-PARAM,MIL,9836713,165bec9fb6f5,config/params/*.json,schema valid; roles enforced by Python and MATLAB loaders; online folders never reference truth,"schema, role and truth-isolation tests passed; plant not yet built, so 'all parameters load from config' not yet verified",partial_pass,results/verification/pytest.xml
+SR-PLT-04,T-PLT-04,MIL,,,perturb plant_truth_g2 values,healthy-predictor parameters unchanged,,planned,
+SR-PLT-05,T-PLT-05-SLX,MIL,,,turn_and_surge at dt and dt/2,max psi/n/e difference < 1e-4 (tolerance proposed; requirement TBD),,written_not_run,simulation/simulink/tests/test_plant_g2.m
+SR-PLT-05,T-PLT-05-REF,REF,9836713,165bec9fb6f5,"turn_and_surge at dt and dt/2, Python reference",max difference < 1e-6,test_sr_plt_05_step_halving passed (< 1e-6),pass,results/verification/pytest.xml
+SR-PLT-06,T-PLT-06,MIL,,,"same seed, four policies",identical disturbance and noise histories,,planned,
+SR-CTL-01,T-CTL-01,UNIT,,,heading errors around +/-pi,"wrapped to (-pi, pi]",,planned,
+SR-CTL-02,T-CTL-02,"UNIT, SIL",,,infeasible moment demands of both signs,every command within declared bounds,,planned,
+SR-CTL-03,T-CTL-03,MIL,,,four policy configs,identical nominal gains,,planned,
+SR-CTL-04,T-CTL-04,"UNIT, MIL",,,saturated step; allocator switch,integrator frozen while saturated; no bump at switch,,planned,
+SR-CTL-05,T-CTL-05,"UNIT, MIL",,,yaw demands inside and beyond authority,net surge within TBD N of zero outside YAW_PRIORITY,,planned,
+SR-SUP-01,T-SUP-01,UNIT,,,ambiguous window from NOMINAL,no new reallocation permission,,planned,
+SR-SUP-02,T-SUP-02,"UNIT, PIL",,,inhibit during active recovery,"immediate inhibit, no persistence delay",,planned,
+SR-SUP-03,T-SUP-03,UNIT,,,stopped updates; replayed last packet,recovery disabled at timeout (before/at/after),,planned,
+SR-SUP-04,T-SUP-04,"UNIT, SIL",,,GYRO_BIAS with valid/missing/misleading vision,thruster-loss policy never authorised,,planned,
+SR-SUP-05,T-SUP-05,UNIT,,,THRUSTER_LOSS with and without valid severity; low a_lower,reallocation only with valid severity and sufficient conservative authority,,planned,
+SR-SUP-06,T-SUP-06,SIL,,,scripted mode sequence,every transition logged with a reason code,,planned,
+SR-SUP-07,T-SUP-07,SIL,,,evidence oscillating near threshold,no chatter: entry/exit persistence and hysteresis,,planned,
+SR-SUP-08,T-SUP-08,"SIL, PIL",,,B5/camera stalled,control tick completes on time,,planned,
+SR-SUP-09,T-SUP-09,"UNIT, SIL",,,100 % loss with and without surge constraint,YAW_PRIORITY entered only by A2 rule; logged; hysteresis,,planned,
+SR-SUP-10,T-SUP-10,"UNIT, MIL",,,dither on through maneuvers and inhibit,"zero-mean, no nominal yaw, identical across policies, gated, off in INHIBIT/FALLBACK",,planned,
+SR-DIA-01,T-DIA-01,MIL,,,classical and learned B5,same DiagnosticWindow input and DiagnosticResult output,,planned,
+SR-DIA-02,T-DIA-02,"MIL, SIL",,,perturbed future samples and hidden metadata,current outputs unchanged,,planned,
+SR-DIA-03,T-DIA-03,UNIT,,,"invalid, low-score, poor-excitation, conflicting windows",distinct AbstainReason codes,,planned,
+SR-DIA-04,T-DIA-04,UNIT,,,invalid camera samples,never encoded as 0 rad/s,,planned,
+SR-DIA-05,T-DIA-05,SIL,,,fixed feature vectors,Python and C agree within TBD; identical decisions,,planned,
+SR-DIA-06,T-DIA-06,MIL,,,predictor under load; future measurement perturbed,measurement-corrected; innovation before update; uses no truth,,planned,
+SR-DIA-07,T-DIA-07,"UNIT, MIL",,,gated windows with dither,no lock-in/severity evidence; abstain POOR_EXCITATION,,planned,
+SR-DAT-01,T-DAT-01,MIL,,,dataset build,split by maneuver group before windowing,,planned,
+SR-DAT-02,T-DAT-02,MIL,,,git history,test groups untouched until freeze commit,,planned,
+SR-DAT-03,T-DAT-03,all,,,every result,traceable to a run manifest,,planned,
+SR-DAT-04,T-DAT-04,all,,,every stream,marked simulated/measured/estimated/injected,,planned,
+SR-EMB-01,T-EMB-01,"SIL, PIL",,,firmware/app,same source builds for host and STM32,,planned,
+SR-EMB-02,T-EMB-02,PIL,,,forced board decision change,next simulated state changes,,planned,
+SR-EMB-03,T-EMB-03,PIL,,,timing capture,"distribution, p99, max observed, deadline misses",,planned,
+SR-VIS-01,T-VIS-01,BENCH,,,camera stream,"capture time, arrival time, validity, age present",,planned,
+SR-VIS-02,T-VIS-02,BENCH,,,known turns both directions,visual rate sign correct,,planned,
+SR-VIS-03,T-VIS-03,"MIL, BENCH",,,visual rate pipeline,no gyro input; compared over same capture interval,,planned,

@@ -22,6 +22,14 @@ D-014…D-021 applied to docs (PR #2) and `config/params/` v0 for G2 written (PR
 | Apply D-014…D-021 to docs (review) | Anandhu | claude/apply-exp000-decisions |
 
 ## Handover (newest first, keep last 5)
+**2026-12-19 · claude/interfaces-traceability (stacked on PR #4) · Claude**
+- Objective: interface contracts and traceability while Anandhu builds the Simulink plant (Anandhu chose this over the alternatives).
+- Files: docs/interfaces/ (README + 7 contracts); SYSTEM_ARCHITECTURE §4 now links to them; docs/traceability.csv (42 requirements, 48 test rows); tools/verify/run_checks.sh; tests/docs/test_traceability.py; results/verification/ evidence.
+- Decisions/assumptions: none accepted. Proposed in the contracts: float32 in C (rests on D-012, still Proposed), invalid values are NaN with a valid flag (never 0), freshness judged by evidence_end_t, DISARMED and INHIBIT as separate mode codes (same meaning as the ConOps row).
+- Commands run → observed: `tools/verify/run_checks.sh` → pytest 25 passed, MATLAB harness self-test passed. Traceability: 4 pass, 1 partial_pass, 5 written_not_run, 38 planned.
+- Evidence and limits: pass rows are reference/parameter checks only; no Simulink, SIL, PIL or bench evidence. Serial PIL framing not specified.
+- Next unmet check → expected: unchanged. `test_plant_g2('slx')` on Anandhu's model → 26 checks pass; then T-PLT-01/02/05-SLX rows move to pass.
+
 **2026-12-19 · claude/exp001-plant-spec-tests (stacked on PR #3) · Claude**
 - Objective: block-level spec and tests for the Simulink G2 plant before Anandhu builds it.
 - Files: simulation/simulink/PLANT_G2_SPEC.md; simulation/simulink/tests/{run_plant_g2, plant_checks_g2, compare_to_reference_g2, test_plant_g2, selftest_plant_harness}.m; simulation/python_ref/{g2_plant, make_reference_traces}.py; tests/plant/{scenarios_g2.json, test_python_ref.py, reference/*.csv + manifest.json}.
@@ -53,12 +61,4 @@ D-014…D-021 applied to docs (PR #2) and `config/params/` v0 for G2 written (PR
 - Commands run → observed: git commits on `claude/exp000-geometry-feasibility` (EXP-000, D-014) and `claude/exp000-decisions` (this); nothing pushed or merged.
 - Evidence and limits: as EXP-000.
 - Next unmet check → expected: docs updated per D-015…D-021 and reviewed; then `config/params/` v0 for G2.
-
-**2026-12-18 · claude/exp000-geometry-feasibility · Claude**
-- Objective: record Anandhu's geometry decision after EXP-000 review.
-- Files: docs/DECISION_LOG.md (D-014 Accepted), docs/ASSUMPTIONS_AND_CONSTRAINTS.md (A-01 resolution column), STATUS.md.
-- Decisions: D-014 G2 accepted by Anandhu in chat ("G2 as recommended"). P-2…P-8 still open.
-- Commands run → observed: none beyond the doc edits.
-- Evidence and limits: as EXP-000 (simulation, assumed parameters).
-- Next unmet check → expected: P-2…P-8 decided; `config/params/` v0 for G2 with truth/nominal split.
 

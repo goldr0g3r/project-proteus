@@ -1,0 +1,9 @@
+{
+  "commit": "9836713",
+  "worktree_dirty": true,
+  "config_hash": "165bec9fb6f5",
+  "date_utc": "2026-12-19T16:19:30Z",
+  "pytest_exit": 0,
+  "matlab_selftest_exit": "0",
+  "origin": "simulated / reference checks; no Simulink plant, SIL, PIL or bench evidence"
+}
