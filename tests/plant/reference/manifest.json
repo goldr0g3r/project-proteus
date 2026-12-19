@@ -1,0 +1,21 @@
+{
+  "generator": "simulation/python_ref/make_reference_traces.py",
+  "origin": "simulated (Python reference plant, assumed parameters)",
+  "dt_s": 0.005,
+  "integrator": "fixed-step RK4, zero-order-hold inputs",
+  "params_sha256": {
+    "plant_truth_g2.json": "0c17858f57865178fe12e9159d9f548042fd6210cf5ea6ab90f4555ebb374667",
+    "sim_g2.json": "5b053b3edbf486d058d799814b30592df292fd69261fb55da71645d296b3fb52"
+  },
+  "scenarios_sha256": "a698aad9e529f6f948a16d75b21b855202f82e694f084c29dc0d05dc19731809",
+  "files_sha256": {
+    "port_step.csv": "36736cb9e4fe739ff5584f485a4aa6fceb66c91c21485038b4ef5b75c83cb14a",
+    "stbd_step.csv": "73b557892a86f9ef2f9daecd77dd45c9e7791678301791b6294802aa8d489f46",
+    "common_mode.csv": "a12c4b1462f349e37116243caf6df02fde48d6d96dc78853caa282de47c58525",
+    "differential.csv": "807a630e7b66ff1083234f627563e7718b247749ea1702484333dddbd2febfcb",
+    "port_loss_50.csv": "bac6cd9b4c1dd92aa1aa5a477e0c9d7761549baa4674b38bbe3f25a6bdb67f81",
+    "external_load.csv": "b521b414f284d287171de49547b37eb63be63386a5a5681e8190012aba48b5f9",
+    "saturation.csv": "80b489531e70391d432d15db8faa919ca7dcf95f5575b04303512cdf3fca53ff",
+    "turn_and_surge.csv": "2786499908f885fa154d2ac6503cc2b299288e7d035718ad21d0220b7de70c9a"
+  }
+}

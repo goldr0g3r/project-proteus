@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "purpose": "Open-loop test scenarios for the G2 plant (SR-PLT-01/02/05). Shared by the Python reference and the MATLAB/Simulink harness so both see identical inputs.",
+    "inputs": "Piecewise constant, zero-order hold. Each segment applies from its t [s] until the next segment. u_port/u_stbd: thrust commands [N] before saturation. a_port/a_stbd: hidden effectiveness [-]. tau_ext: external yaw moment [N*m].",
+    "initial_state": "all zero: psi = r = u = n = e = 0, lagged forces 0"
+  },
+  "scenarios": {
+    "port_step":   {"t_end": 6.0,  "checks": "SR-PLT-02 port sign; thruster lag", "segments": [{"t": 0.0, "u_port": 0.0, "u_stbd": 0.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}, {"t": 0.5, "u_port": 10.0, "u_stbd": 0.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}]},
+    "stbd_step":   {"t_end": 6.0,  "checks": "SR-PLT-02 starboard sign", "segments": [{"t": 0.0, "u_port": 0.0, "u_stbd": 0.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}, {"t": 0.5, "u_port": 0.0, "u_stbd": 10.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}]},
+    "common_mode": {"t_end": 6.0,  "checks": "equal commands: no yaw, steady surge", "segments": [{"t": 0.0, "u_port": 10.0, "u_stbd": 10.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}]},
+    "differential":{"t_end": 6.0,  "checks": "pure yaw, steady yaw rate", "segments": [{"t": 0.0, "u_port": 10.0, "u_stbd": -10.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}]},
+    "port_loss_50":{"t_end": 6.0,  "checks": "hidden effectiveness acts on lagged force", "segments": [{"t": 0.0, "u_port": 10.0, "u_stbd": -10.0, "a_port": 0.5, "a_stbd": 1.0, "tau_ext": 0.0}]},
+    "external_load":{"t_end": 6.0, "checks": "tau_ext sign and steady yaw rate, no thrust", "segments": [{"t": 0.0, "u_port": 0.0, "u_stbd": 0.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 2.0}]},
+    "saturation":  {"t_end": 6.0,  "checks": "command limits +40 / -30 N", "segments": [{"t": 0.0, "u_port": 100.0, "u_stbd": -100.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}]},
+    "turn_and_surge":{"t_end": 10.0, "checks": "NED kinematics while turning; mixed profile for cross-check", "segments": [{"t": 0.0, "u_port": 20.0, "u_stbd": 10.0, "a_port": 1.0, "a_stbd": 1.0, "tau_ext": 0.0}, {"t": 4.0, "u_port": 5.0, "u_stbd": 15.0, "a_port": 1.0, "a_stbd": 0.7, "tau_ext": -0.5}, {"t": 7.0, "u_port": 0.0, "u_stbd": 0.0, "a_port": 1.0, "a_stbd": 0.7, "tau_ext": 0.0}]}
+  }
+}
