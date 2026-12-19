@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "version": "g2-v0",
+    "date": "2026-12-19",
+    "geometry": "G2 (D-014): two parallel forward-facing thrusters, port at (0, -l), starboard at (0, +l), direction (1, 0)",
+    "frames": "BODY x forward, y starboard, z down; NED for position. Positive yaw turns the nose to starboard. Angles rad, rates rad/s, moments N*m.",
+    "status": "All values are placeholders (assumed) until a real vehicle is measured. Not dissertation results.",
+    "role": "simulation",
+    "solver": "fixed-step RK4 (Python reference); Simulink solver to be chosen by Anandhu and recorded here"
+  },
+  "simulation": {
+    "dt": {
+      "value": 0.005,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "fixed integration step; SR-PLT-05 halves it; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.001,
+        0.01
+      ]
+    },
+    "t_end": {
+      "value": 60.0,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "reference-schedule length; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        60.0,
+        60.0
+      ]
+    }
+  }
+}

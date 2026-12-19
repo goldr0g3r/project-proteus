@@ -1,0 +1,277 @@
+{
+  "_meta": {
+    "version": "g2-v0",
+    "date": "2026-12-19",
+    "geometry": "G2 (D-014): two parallel forward-facing thrusters, port at (0, -l), starboard at (0, +l), direction (1, 0)",
+    "frames": "BODY x forward, y starboard, z down; NED for position. Positive yaw turns the nose to starboard. Angles rad, rates rad/s, moments N*m.",
+    "status": "All values are placeholders (assumed) until a real vehicle is measured. Not dissertation results.",
+    "role": "nominal",
+    "note": "What online code believes about the vehicle. v0 nominal values equal the truth values; model mismatch is introduced per scenario, never by editing this file to match truth."
+  },
+  "geometry": {
+    "half_width": {
+      "value": 0.2,
+      "unit": "m",
+      "provenance": "assumed",
+      "source": "believed lateral offset l; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.1,
+        0.3
+      ]
+    }
+  },
+  "thruster": {
+    "f_max_fwd": {
+      "value": 40.0,
+      "unit": "N",
+      "provenance": "assumed",
+      "source": "declared forward command bound used by the allocator; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        20.0,
+        60.0
+      ]
+    },
+    "f_max_rev": {
+      "value": 30.0,
+      "unit": "N",
+      "provenance": "assumed",
+      "source": "declared reverse command bound magnitude used by the allocator; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        15.0,
+        50.0
+      ]
+    },
+    "tau_lag": {
+      "value": 0.1,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "believed force lag used by the healthy predictor; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.05,
+        0.3
+      ]
+    }
+  },
+  "yaw": {
+    "J_eff": {
+      "value": 0.35,
+      "unit": "kg*m^2",
+      "provenance": "assumed",
+      "source": "believed yaw inertia (predictor, gain design); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.15,
+        0.8
+      ]
+    },
+    "D1": {
+      "value": 0.5,
+      "unit": "N*m*s/rad",
+      "provenance": "assumed",
+      "source": "believed linear yaw damping; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.1,
+        2.0
+      ]
+    },
+    "D2": {
+      "value": 3.0,
+      "unit": "N*m*s^2/rad^2",
+      "provenance": "assumed",
+      "source": "believed quadratic yaw damping; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        1.0,
+        6.0
+      ]
+    }
+  },
+  "controller": {
+    "omega_n": {
+      "value": 4.0,
+      "unit": "rad/s",
+      "provenance": "assumed",
+      "source": "heading-loop design natural frequency; below thruster-lag pole 1/tau_lag; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        2.0,
+        5.0
+      ]
+    },
+    "zeta": {
+      "value": 0.8,
+      "unit": "-",
+      "provenance": "assumed",
+      "source": "design damping ratio; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.6,
+        1.0
+      ]
+    },
+    "integral_ratio": {
+      "value": 0.2,
+      "unit": "-",
+      "provenance": "assumed",
+      "source": "integral corner omega_i = integral_ratio*omega_n, well below omega_n; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.1,
+        0.3
+      ]
+    },
+    "Kp": {
+      "value": 5.6,
+      "unit": "N*m/rad",
+      "provenance": "calculated",
+      "source": "J_eff*omega_n^2 (nominal)",
+      "range": [
+        1.4,
+        8.75
+      ]
+    },
+    "Kd": {
+      "value": 1.74,
+      "unit": "N*m*s/rad",
+      "provenance": "calculated",
+      "source": "2*zeta*omega_n*J_eff - D1 (nominal)",
+      "range": [
+        0.34,
+        3.0
+      ]
+    },
+    "Ki": {
+      "value": 4.48,
+      "unit": "N*m/(rad*s)",
+      "provenance": "calculated",
+      "source": "Kp*integral_ratio*omega_n",
+      "range": [
+        0.28,
+        13.125
+      ]
+    },
+    "ref_omega": {
+      "value": 1.0,
+      "unit": "rad/s",
+      "provenance": "assumed",
+      "source": "critically damped 2nd-order reference prefilter bandwidth; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.5,
+        2.0
+      ]
+    }
+  },
+  "timing": {
+    "f_ctrl": {
+      "value": 100.0,
+      "unit": "Hz",
+      "provenance": "assumed",
+      "source": "control tick; integer multiple of f_diag; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        40.0,
+        200.0
+      ]
+    },
+    "f_diag": {
+      "value": 20.0,
+      "unit": "Hz",
+      "provenance": "assumed",
+      "source": "diagnostic sample rate (A-07)",
+      "range": [
+        20.0,
+        20.0
+      ]
+    },
+    "diag_window": {
+      "value": 2.0,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "diagnostic window length, 40 samples at 20 Hz (A-07)",
+      "range": [
+        2.0,
+        2.0
+      ]
+    }
+  },
+  "allocator": {
+    "w_constraint": {
+      "value": 1000.0,
+      "unit": "-",
+      "provenance": "assumed",
+      "source": "priority weight on the zero-surge row relative to the scaled yaw row (SR-CTL-05); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        100.0,
+        10000.0
+      ]
+    },
+    "L_ref": {
+      "value": 0.2,
+      "unit": "m",
+      "provenance": "assumed",
+      "source": "reference length scaling the moment row to newtons; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.2,
+        0.2
+      ]
+    }
+  },
+  "dither": {
+    "amplitude": {
+      "value": 3.0,
+      "unit": "N",
+      "provenance": "assumed",
+      "source": "common-mode dither amplitude per thruster (D-018); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        1.0,
+        6.0
+      ]
+    },
+    "frequency": {
+      "value": 0.5,
+      "unit": "Hz",
+      "provenance": "assumed",
+      "source": "dither frequency, one period per diagnostic window (D-018); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.25,
+        1.0
+      ]
+    }
+  },
+  "estimator": {
+    "K_bias": {
+      "value": 0.05,
+      "unit": "1/s",
+      "provenance": "assumed",
+      "source": "complementary bias-estimator gain (S2); EXP-000 src/sensing.py",
+      "range": [
+        0.01,
+        0.2
+      ]
+    },
+    "gyro_noise_sd": {
+      "value": 0.002,
+      "unit": "rad/s",
+      "provenance": "assumed",
+      "source": "believed gyro noise SD for the heading filter; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.0005,
+        0.01
+      ]
+    },
+    "cam_head_noise_sd": {
+      "value": 0.01,
+      "unit": "rad",
+      "provenance": "assumed",
+      "source": "believed target-heading noise SD for the heading filter; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.002,
+        0.03
+      ]
+    },
+    "cam_delay": {
+      "value": 0.1,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "believed camera latency used to align by capture time; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.03,
+        0.3
+      ]
+    }
+  }
+}
