@@ -2,6 +2,8 @@
 # Run all current checks and save evidence for docs/traceability.csv.
 # Usage (repo root): tools/verify/run_checks.sh [--no-matlab]
 # Writes results/verification/{pytest.xml, matlab_selftest.log, summary.json}.
+# In docs/traceability.csv, "commit" is the commit of the code under test;
+# summary.json records whether the worktree had uncommitted edits (e.g. the CSV itself).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 out=results/verification

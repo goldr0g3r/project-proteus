@@ -1,13 +1,13 @@
 req_id,test_id,stage,commit,config_hash,inputs,expected,observed,status,evidence_path
 SR-PLT-01,T-PLT-01-SLX,MIL,,,tests/plant/scenarios_g2.json (8 scenarios) via test_plant_g2('slx'),steady yaw/surge match quadratic-damping roots within 0.1 %; loss after lag; saturation; NED kinematics; cross-check vs Python within declared tolerance,,written_not_run,simulation/simulink/tests/test_plant_g2.m
-SR-PLT-01,T-PLT-01-REF,REF,,,"same scenarios, Python reference plant","same analytic expectations (reference implementation only, D-003)",,PASSFILL,results/verification/pytest.xml
+SR-PLT-01,T-PLT-01-REF,REF,9836713,165bec9fb6f5,"same scenarios, Python reference plant","same analytic expectations (reference implementation only, D-003)","tests/plant/test_python_ref.py steady-state, loss, saturation, lag, kinematics tests passed",pass,results/verification/pytest.xml
 SR-PLT-02,T-PLT-02-SLX,MIL,,,"port_step, stbd_step, common_mode via test_plant_g2('slx')","port -> r>0, stbd -> r<0, both -> u>0",,written_not_run,simulation/simulink/tests/test_plant_g2.m
-SR-PLT-02,T-PLT-02-REF,REF,,,"port_step, stbd_step; sign-mutated plant",signs as above; mutated plant fails,,PASSFILL,results/verification/pytest.xml
-SR-PLT-02,T-PLT-02-PARAM,MIL,,,nominal_g2 half_width,"effectiveness column signs: port +l, stbd -l, surge +1 +1",,PASSFILL,results/verification/pytest.xml
-SR-PLT-03,T-PLT-03-PARAM,MIL,,,config/params/*.json,schema valid; roles enforced by Python and MATLAB loaders; online folders never reference truth,,PARTIALFILL,results/verification/pytest.xml
+SR-PLT-02,T-PLT-02-REF,REF,9836713,165bec9fb6f5,"port_step, stbd_step; sign-mutated plant",signs as above; mutated plant fails,test_sr_plt_02_single_thruster_signs and test_sign_mutation_is_caught passed,pass,results/verification/pytest.xml
+SR-PLT-02,T-PLT-02-PARAM,MIL,9836713,165bec9fb6f5,nominal_g2 half_width,"effectiveness column signs: port +l, stbd -l, surge +1 +1",test_signed_geometry_sr_plt_02_analytic passed,pass,results/verification/pytest.xml
+SR-PLT-03,T-PLT-03-PARAM,MIL,9836713,165bec9fb6f5,config/params/*.json,schema valid; roles enforced by Python and MATLAB loaders; online folders never reference truth,"schema, role and truth-isolation tests passed; plant not yet built, so 'all parameters load from config' not yet verified",partial_pass,results/verification/pytest.xml
 SR-PLT-04,T-PLT-04,MIL,,,perturb plant_truth_g2 values,healthy-predictor parameters unchanged,,planned,
 SR-PLT-05,T-PLT-05-SLX,MIL,,,turn_and_surge at dt and dt/2,max psi/n/e difference < 1e-4 (tolerance proposed; requirement TBD),,written_not_run,simulation/simulink/tests/test_plant_g2.m
-SR-PLT-05,T-PLT-05-REF,REF,,,"turn_and_surge at dt and dt/2, Python reference",max difference < 1e-6,,PASSFILL,results/verification/pytest.xml
+SR-PLT-05,T-PLT-05-REF,REF,9836713,165bec9fb6f5,"turn_and_surge at dt and dt/2, Python reference",max difference < 1e-6,test_sr_plt_05_step_halving passed (< 1e-6),pass,results/verification/pytest.xml
 SR-PLT-06,T-PLT-06,MIL,,,"same seed, four policies",identical disturbance and noise histories,,planned,
 SR-CTL-01,T-CTL-01,UNIT,,,heading errors around +/-pi,"wrapped to (-pi, pi]",,planned,
 SR-CTL-02,T-CTL-02,"UNIT, SIL",,,infeasible moment demands of both signs,every command within declared bounds,,planned,
