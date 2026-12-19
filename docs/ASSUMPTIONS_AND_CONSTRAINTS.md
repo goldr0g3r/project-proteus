@@ -13,7 +13,7 @@ Version 0.2 · 18 Dec 2026 (D-014…D-021 applied) · Each assumption has an own
 | A-07 | 20 Hz diagnostic, 40-sample window, 8 features, logistic regression | working choice | Moderate | Revisit only with evidence |
 | A-08 | PID with conditional-integration anti-windup and bumpless transfer at allocator switches, gains frozen, is the baseline for all four policies (D-015) | working choice | Moderate | Tune once in MIL, freeze; PD only as a labelled sensitivity case |
 | A-09 | Heading estimate = gyro fused with camera heading from a stationary target (2-state filter on ψ and gyro bias, delayed measurement); gyro-only propagation while the target is out of view (D-020). Gyro-only (S1) is an ablation | assumed | Yes in F2 | Bench target-visibility envelope; any compass is a labelled extra sensor |
-| A-10 | Simulink available with automation from MATLAB scripts | assumed | Blocks plant if false | Anandhu confirms release + licence |
+| A-10 | Simulink available with automation from MATLAB scripts | assumed | Blocks plant if false | Observed 2026-12-19 on the laptop: MATLAB R2026b Update 3, Simulink licensed, `matlab -batch` automation works. Anandhu confirms this is the release to freeze |
 | A-11 | A small common-mode dither (≈ 3 N, 0.5 Hz, ≈ ±4 cm surge) is acceptable for the task, and a causal maneuver gate suppresses post-maneuver false alarms (D-018) | assumed | Yes (identifiability) | Design and test the gate in MIL; operator acceptance stated as a limit |
 | A-12 | Dither lock-in amplitude scales with (1 − a) closely enough to estimate severity with a usable lower bound (D-017) | assumed | Yes (A2 permission) | Calibrate on dev groups across loads; report estimator error |
 

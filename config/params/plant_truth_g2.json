@@ -1,0 +1,201 @@
+{
+  "_meta": {
+    "version": "g2-v0",
+    "date": "2026-12-19",
+    "geometry": "G2 (D-014): two parallel forward-facing thrusters, port at (0, -l), starboard at (0, +l), direction (1, 0)",
+    "frames": "BODY x forward, y starboard, z down; NED for position. Positive yaw turns the nose to starboard. Angles rad, rates rad/s, moments N*m.",
+    "status": "All values are placeholders (assumed) until a real vehicle is measured. Not dissertation results.",
+    "role": "plant_truth",
+    "warning": "PLANT TRUTH. Only the simulated plant and offline evaluator may read this file. Online code (controller, allocator, A2, predictor, estimators, B5) must use nominal_g2.json."
+  },
+  "geometry": {
+    "half_width": {
+      "value": 0.2,
+      "unit": "m",
+      "provenance": "assumed",
+      "source": "lateral offset l of each thruster; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.1,
+        0.3
+      ]
+    }
+  },
+  "thruster": {
+    "f_max_fwd": {
+      "value": 40.0,
+      "unit": "N",
+      "provenance": "assumed",
+      "source": "maximum forward thrust per thruster; order of magnitude for small observation-class ROV thrusters, not a datasheet value; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        20.0,
+        60.0
+      ]
+    },
+    "f_max_rev": {
+      "value": 30.0,
+      "unit": "N",
+      "provenance": "assumed",
+      "source": "maximum reverse thrust magnitude per thruster (propeller asymmetry); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        15.0,
+        50.0
+      ]
+    },
+    "tau_lag": {
+      "value": 0.1,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "first-order force lag T_i in T_i*df/dt = F(u) - f; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.05,
+        0.3
+      ]
+    }
+  },
+  "yaw": {
+    "J_eff": {
+      "value": 0.35,
+      "unit": "kg*m^2",
+      "provenance": "assumed",
+      "source": "yaw inertia including added inertia; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.15,
+        0.8
+      ]
+    },
+    "D1": {
+      "value": 0.5,
+      "unit": "N*m*s/rad",
+      "provenance": "assumed",
+      "source": "linear yaw damping; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.1,
+        2.0
+      ]
+    },
+    "D2": {
+      "value": 3.0,
+      "unit": "N*m*s^2/rad^2",
+      "provenance": "assumed",
+      "source": "quadratic yaw damping; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        1.0,
+        6.0
+      ]
+    }
+  },
+  "surge": {
+    "m_u": {
+      "value": 15.0,
+      "unit": "kg",
+      "provenance": "assumed",
+      "source": "surge mass including added mass; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        8.0,
+        30.0
+      ]
+    },
+    "X_u": {
+      "value": 4.0,
+      "unit": "N*s/m",
+      "provenance": "assumed",
+      "source": "linear surge damping; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        1.0,
+        15.0
+      ]
+    },
+    "X_uu": {
+      "value": 25.0,
+      "unit": "N*s^2/m^2",
+      "provenance": "assumed",
+      "source": "quadratic surge damping; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        10.0,
+        60.0
+      ]
+    }
+  },
+  "sensors": {
+    "f_gyro": {
+      "value": 100.0,
+      "unit": "Hz",
+      "provenance": "assumed",
+      "source": "IMU sample rate; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        50.0,
+        1000.0
+      ]
+    },
+    "gyro_noise_sd": {
+      "value": 0.002,
+      "unit": "rad/s",
+      "provenance": "assumed",
+      "source": "gyro white noise SD per sample; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.0005,
+        0.01
+      ]
+    },
+    "f_cam": {
+      "value": 10.0,
+      "unit": "Hz",
+      "provenance": "assumed",
+      "source": "camera processing rate; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        5.0,
+        30.0
+      ]
+    },
+    "cam_delay": {
+      "value": 0.1,
+      "unit": "s",
+      "provenance": "assumed",
+      "source": "exposure-to-availability latency; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.03,
+        0.3
+      ]
+    },
+    "cam_rate_noise_sd": {
+      "value": 0.02,
+      "unit": "rad/s",
+      "provenance": "assumed",
+      "source": "camera-only yaw-rate noise SD; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.005,
+        0.05
+      ]
+    },
+    "cam_head_noise_sd": {
+      "value": 0.01,
+      "unit": "rad",
+      "provenance": "assumed",
+      "source": "target-referenced heading noise SD; EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.002,
+        0.03
+      ]
+    },
+    "cam_hfov": {
+      "value": 1.396263,
+      "unit": "rad",
+      "provenance": "assumed",
+      "source": "horizontal field of view (80 deg); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        1.047198,
+        1.919862
+      ]
+    },
+    "target_margin": {
+      "value": 0.174533,
+      "unit": "rad",
+      "provenance": "assumed",
+      "source": "target accepted only this far inside the FOV edge (10 deg); EXP-000 params_exp000.json (placeholder, carried into v0 unchanged)",
+      "range": [
+        0.087266,
+        0.349066
+      ]
+    }
+  }
+}
